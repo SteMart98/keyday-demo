@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEYDAY versione tablet</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:#0E1013;color:#fff;font-family:Poppins,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.bar{flex:none;display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #20242B;font-size:13px}
+.bar b{font-weight:600}.bar span{opacity:.6}.bar .sp{flex:1}
+.bar a{color:#fff;border:1px solid #3a404b;border-radius:999px;padding:5px 14px;text-decoration:none;font-weight:500}.bar a:hover{background:#20242B}.bar a.on{background:#EF424C;border-color:#EF424C}
+.stage{flex:1;min-height:0;display:grid;place-items:start center;padding:14px;overflow:hidden}
+.dev{position:relative;transform-origin:top center;background:#000;box-shadow:0 30px 80px -20px #000}
+.dev.d{border-radius:14px;padding-top:34px;background:#1b1e24}
+.dev.d::before{content:"";position:absolute;left:14px;top:12px;width:10px;height:10px;border-radius:50%;background:#EF424C;box-shadow:16px 0 #F5B301,32px 0 #1F9D63}
+.dev.d::after{content:"keyday.it";position:absolute;left:90px;right:90px;top:7px;height:20px;border-radius:10px;background:#0E1013;font-size:11px;line-height:20px;text-align:center;opacity:.8}
+.dev.t{border-radius:34px;padding:16px;background:#1b1e24;border:2px solid #2b303a}
+.dev.m{border-radius:48px;padding:14px;background:#1b1e24;border:2px solid #2b303a}
+.dev iframe{display:block;border:0;background:#fff}
+.dev.d iframe{border-radius:0 0 12px 12px}.dev.t iframe{border-radius:20px}.dev.m iframe{border-radius:36px}
+.fb{position:absolute;inset:auto 0 18px;text-align:center;font-size:12px;opacity:.7;pointer-events:none}
+</style></head><body>
+<div class="bar"><b>KEYDAY sito B2C</b><span>Versione tablet · 820 px</span><i class="sp"></i><a href="index.html">Versione responsive</a><a href="desktop.html" class="">Desktop 1440</a><a href="tablet.html" class="on">Tablet 820</a><a href="mobile.html" class="">Mobile 390</a></div>
+<div class="stage"><div class="dev t" id="dev"><iframe id="fr" title="Sito Keyday, versione Versione tablet · 820 px"></iframe></div></div>
+<script>
+const W=820,H=1180,K="t",pad=K=='d'?34:K=='t'?36:32;
+const dev=document.getElementById('dev'),fr=document.getElementById('fr');
+function fit(){const st=document.querySelector('.stage'),aw=st.clientWidth-28,ah=st.clientHeight-28;
+  const totW=W+(K=='d'?0:pad),totH=Math.min(H,Math.max(520,ah/1))+pad;
+  let s=Math.min(1,aw/totW);
+  let h=K=='d'?Math.round(ah/s)-pad:H; if(K!='d'){const sh=ah/(H+pad);s=Math.min(s,sh);} 
+  fr.style.width=W+'px';fr.style.height=h+'px';dev.style.width=totW+'px';dev.style.transform='scale('+s+')';
+  dev.style.marginBottom=(-(1-s)*(h+pad))+'px';}
+addEventListener('resize',fit);fit();
+const h=location.hash||'#home';fr.src='index.html'+h;
+addEventListener('message',e=>{if(e.data&&e.data.kd){try{history.replaceState(null,'','#'+e.data.kd);}catch(_){}}});
+addEventListener('hashchange',()=>{try{fr.contentWindow.location.hash=location.hash;}catch(_){}});
+</script></body></html>
