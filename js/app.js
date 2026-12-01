@@ -11,6 +11,7 @@ const UP='https://www.keyday.it/uploads/',WPU='https://www.keyday.it/wp-content/
 const KDV=window.KD_BLOG||[],YT=window.KD_YT||[];
 const fmt=n=>Number(n).toLocaleString('it-IT');
 /* video: iOS/Safari vuole muted+playsinline come proprietà, e un gesto dell'utente se l'autoplay è bloccato (Risparmio Energia) */
+const ebp=t=>/^(Business|Privati)\b/.test(t)?t:(MODE==='biz'?'Business · ':'Privati · ')+t;
 const kdPlay=v=>{try{v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.playsInline=true;}catch(e){}
   const p=v.play();if(p&&p.catch)p.catch(()=>{v._blk=1;});return p;};
 const kdVis=v=>{const r=v.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.width>0&&getComputedStyle(v).display!=='none';};
@@ -119,7 +120,7 @@ function footer(){return `<footer class="ftr"><div class="wrap"><div class="cols
   <div class="legal">© KEYDAY, tutti i diritti riservati. P. IVA 12349470968. <a style="display:inline;text-decoration:underline" href="https://www.keyday.it/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></div></div></footer>`;}
 function cta(title='Raccontaci la tua festa.',txt='Due minuti in chat e un event planner ti scrive con le proposte giuste per te. Il servizio è gratuito.'){
   return `<section class="sec"><div class="wrap"><div class="cta rv"><div><h2>${title}</h2></div><div><p>${txt}</p><div class="row" style="margin-top:20px"><a class="btn btn-white" href="#richiedi">Inizia ora ${IC.arr}</a><a class="btn btn-ghost" href="${WA}" target="_blank" rel="noopener">Scrivici su WhatsApp</a></div></div></div></div></section>`;}
-function pagehead(eb,title,p){return `<section class="ph"><div class="wrap"><span class="eyebrow on-dark">${eb}</span><h1>${title}</h1>${p?`<p>${p}</p>`:''}</div></section>`;}
+function pagehead(eb,title,p){return `<section class="ph"><div class="wrap"><span class="eyebrow on-dark">${ebp(eb)}</span><h1>${title}</h1>${p?`<p>${p}</p>`:''}</div></section>`;}
 /* ---------- HOME ---------- */
 const OCC=[['Compleanno','m2','Dai 20 ai 100 anni, a modo tuo'],['Diciottesimo','m7','La serata che non si dimentica'],['Laurea','m3','Cena, brindisi e festa'],['Addio al nubilato o celibato','m4','Una giornata (e una notte) di quelle giuste']];
 const FAQ=[
@@ -134,16 +135,17 @@ const SERV_OLD=[['cake','Torte','30 €/kg'],['music','Musica e intrattenimento'
 function home(){
   const feat=['b42','afterlove','porter-house','white-loft','the-milan-castle','sky-rooftop'].map(id=>LOCS.find(l=>l.id===id)).filter(Boolean);
   const html=`
-  <section class="hero" aria-label="Keyday, eventi a Milano">
-    <div class="hero-vids" aria-hidden="true">${[0,1,2].map(i=>`<video muted loop playsinline ${i?'':'autoplay'} preload="${i?'metadata':'auto'}" poster="media/poster.jpg" data-off="${[0,5.8,11.6][i]}"><source src="media/hero.mp4" type="video/mp4"></video>`).join('')}</div>
-    <div class="wrap">
-      <span class="eyebrow on-dark">Feste private a Milano</span>
-      <h1 style="margin-top:14px">Il modo più semplice per <em class="hl">festeggiare</em> a Milano.</h1>
-      <p class="lead">Scegli la location, al resto pensiamo noi. Un event planner dedicato, gratis per te.</p>
-      <div class="hero-cta"><a class="btn btn-red" href="#locations">Trova la tua location ${IC.arr}</a><a class="btn btn-ghost" href="#richiedi">Parla con un planner</a></div>
-      <div class="hero-meta"><div><b>53</b>location selezionate</div><div><b>4,9 ★</b>su 91 recensioni Google</div><div><b>€0</b>per chi festeggia</div></div>
-    </div><div class="scroll-hint" aria-hidden="true"><span>Scorri</span><i></i></div></section>
-  <div class="strip" aria-hidden="true"><div>${Array(2).fill(['Compleanni','Diciottesimi','Lauree','Addii al nubilato e celibato','Feste a sorpresa','Anniversari','Cene private','Pool party'].map(t=>`<span>${t}</span>`).join('')).join('')}</div></div>
+  <section class="bh bh-c" aria-label="Keyday, eventi a Milano">
+    <div class="bh-v hero-vids" aria-hidden="true">${[0,1,2].map(i=>`<video muted loop playsinline ${i?'':'autoplay'} preload="${i?'metadata':'auto'}" poster="media/poster.jpg" data-off="${[0,5.8,11.6][i]}"><source src="media/hero.mp4" type="video/mp4"></video>`).join('')}</div>
+    <div class="bh-in"><span class="eyebrow on-dark">Keyday Privati · Milano</span>
+      <h1><span>Il modo più semplice</span><span>per <b class="r">festeggiare</b></span><span>a Milano.</span></h1>
+      <div class="bh-row"><div><p class="lead">Scegli la location, al resto pensiamo noi. Un event planner dedicato, gratis per te.</p>
+        <div class="hero-cta"><a class="btn btn-red" href="#locations">Trova la tua location ${IC.arr}</a><a class="btn btn-ghost" href="#richiedi">Parla con un planner</a></div></div>
+        <dl class="bh-st"><div><dt>53</dt><dd>location selezionate</dd></div><div><dt>4,9 ★</dt><dd>su 91 recensioni Google</dd></div><div><dt>€0</dt><dd>per chi festeggia</dd></div></dl></div></div>
+    <div class="scroll-hint" aria-hidden="true"><span>Scorri</span><i></i></div></section>
+  <div class="bmq" aria-hidden="true"><div>${Array(4).fill(['Compleanni','Diciottesimi','Lauree','Addii al nubilato e celibato','Feste a sorpresa','Anniversari','Cene private','Pool party'].map(t=>`<span>${t}</span>`).join('')).join('')}</div></div>
+  <section class="sec dark bst"><div class="wrap"><p class="rv">Scegli la <em class="hl">location</em>, al resto pensiamo noi: dalla prima <em class="hl">richiesta</em> fino alla <em class="hl">serata</em>, senza giri di telefonate.</p></div></section>
+  <section class="sec"><div class="wrap"><div class="bnum rv"><div><b>53</b><span>location selezionate a Milano</span></div><div><b>4,9</b><span>media su 91 recensioni Google</span></div><div><b>€0</b><span>per chi festeggia</span></div><div><b>1</b><span>event planner dedicato</span></div></div></div></section>
 
   <section class="sec"><div class="wrap">
     <div class="sec-h rv"><span class="eyebrow">Che festa hai in mente?</span><h2>Scegli l’occasione. <em class="hl">Cominciamo.</em></h2></div>
@@ -490,7 +492,7 @@ function mediaFor(s,vi){const v=s.vids[vi||0];if(v)return `<video class="lv" dat
 function svcTile(s){return `<a class="sv" href="#servizio-${s.k}"><div class="sv-m">${mediaFor(s,0)}</div><div class="sv-b"><span class="ic">${svg(s.ic,20)}</span><div><h3>${s.t}</h3><small>da <b>${s.from}</b></small></div><span class="go">${IC.arr}</span></div></a>`;}
 function servizi(){
   return{html:pagehead('Servizi','Tutto quello che <em class="hl">serve alla tua festa.</em>','Torte, musica, palloncini, foto, chef, fuochi, limousine, make-up: li aggiungi alla richiesta e li coordiniamo noi con la location.')+
-  `<section class="sec"><div class="wrap"><div class="svh big rv">${SVC.map(s=>svcTile(s)).join('')}</div>
+  `<section class="sec"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">Servizi extra</span><h2>Componi la tua <em class="hl">festa.</em></h2></div><div class="svh big rv">${SVC.map(s=>svcTile(s)).join('')}</div>
    <p class="note" style="margin-top:22px">I video sono i nostri servizi in azione. Dove non abbiamo ancora riprese (chef e make-up, foto e video) trovi un’animazione illustrativa. I prezzi sono quelli attuali del sito Keyday.</p></div></section>
    <section class="sec mist"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">Come si aggiungono</span><h2>Un’unica richiesta, <em class="hl">zero giri.</em></h2></div>
    <div class="steps"><div class="step rv"><h3>Scegli i servizi</h3><p>Li aggiungi quando vuoi: anche dopo aver scelto la location.</p></div><div class="step rv"><h3>Parli col planner</h3><p>Ti conferma disponibilità, orari e prezzo finale.</p></div><div class="step rv"><h3>Noi coordiniamo</h3><p>Fornitori, orari e accessi in location: pensiamo noi a tutto.</p></div></div></div></section>${cta('Aggiungi i servizi alla tua festa.')}${footer()}`};
@@ -508,7 +510,7 @@ function servizio(k){
   const old=!rich?`<section class="sec"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">Cosa puoi scegliere</span><h2>Opzioni e <em class="hl">prezzi.</em></h2></div>
      <ul class="plist rv">${s.items.map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul>
      <ul class="incl rv" style="margin-top:22px">${s.notes.map(n=>`<li>${n}</li>`).join('')}</ul></div></section>`:'';
-  return{html:`<section class="svh-hero"><div class="wrap"><div class="svh-t"><a class="back" href="#servizi">← Torna alla pagina Servizi</a><span class="eyebrow on-dark">Servizio Keyday</span><h1>${s.t}</h1><p class="lead">${s.hook} ${s.d}</p>
+  return{html:`<section class="svh-hero"><div class="wrap"><div class="svh-t"><a class="back" href="#servizi">← Torna alla pagina Servizi</a><span class="eyebrow on-dark">${ebp('Servizio Keyday')}</span><h1>${s.t}</h1><p class="lead">${s.hook} ${s.d}</p>
     <div class="price-tag"><small>da</small><b>${s.from}</b></div><div class="row" style="margin-top:22px"><button type="button" class="btn btn-red" data-go="sside">Aggiungilo alla tua festa ${IC.arr}</button><a class="btn btn-ghost" href="${s.live}" target="_blank" rel="noopener">Pagina attuale ↗</a></div></div>${vids}</div></section>
    ${pk}${old}
    <section class="sec ${rich?'mist':''}"><div class="wrap" style="max-width:640px"><aside class="side rv" id="sside"><h2>Richiedi ${esc(s.t.toLowerCase())}</h2><p style="color:var(--muted);font-size:14px">Gratis e senza impegno: il planner ti scrive con disponibilità e prezzo. Preferisci parlare? <a href="tel:+393496873628"><b>+39 349 6873 628</b></a> · <a href="${WA}" target="_blank" rel="noopener"><b>WhatsApp</b></a></p>
@@ -549,7 +551,7 @@ const STEPS5=[['Raccontaci la tua festa','Occasione, invitati, data: due minuti 
  ['Visita, se vuoi','Il sopralluogo è gratuito: scegli dopo aver visto.','4','Zero rischi',['Gratis','Quando vuoi']],
  ['Festeggia','Confermi con un acconto: al resto pensiamo noi.','5','Tu ti diverti',['Acconto 30%','Coordinamento']]];
 function comeFunziona(){
-  return{html:`<section class="ph cf-hero"><div class="wrap"><span class="eyebrow on-dark">Come funziona</span><h1>Cinque passi, <em class="hl">zero pensieri.</em></h1><p>Dalla prima idea al brindisi: ti accompagniamo noi.</p>
+  return{html:`<section class="ph cf-hero"><div class="wrap"><span class="eyebrow on-dark">${ebp('Come funziona')}</span><h1>Cinque passi, <em class="hl">zero pensieri.</em></h1><p>Dalla prima idea al brindisi: ti accompagniamo noi.</p>
    <div class="cf-stats"><div><b data-n="2">0</b><small>minuti per la richiesta</small></div><div><b data-n="24" data-s="h">0</b><small>per le prime proposte</small></div><div><b data-n="0" data-s=" €">0</b><small>per chi festeggia</small></div></div></div></section>
    <section class="sec"><div class="wrap"><div class="tl" id="tl"><div class="tl-line"><i id="tlp"></i></div>
    ${STEPS5.map(([t,p,n,lab,ch],i)=>`<article class="ts ${i%2?'alt':''}" data-i="${i}"><div class="ts-n"><span>${n}</span></div><div class="ts-t"><span class="eyebrow">${lab}</span><h2>${t}</h2><p>${p}</p><div class="tags">${ch.map(c=>`<span class="tag">${c}</span>`).join('')}</div></div><div class="ts-i ill i${i}">${ILL[i]}</div></article>`).join('')}</div>
@@ -603,7 +605,7 @@ function embedFacade(kind,src,label,h){return `<div class="emb" data-emb="${esc(
 function evNav(cur){return `<div class="chips evn">${[['eventi','Panoramica'],['eventi-18esimi','18esimi'],['eventi-lauree','Lauree'],['eventi-30-40','30 e 40 anni'],['eventi-50-60','50 e 60 anni'],['eventi-video','Video'],['festa-private','Per tipo di festa']].map(([r,t])=>`<a class="chip ${r===cur?'on':''}" href="#${r}">${t}</a>`).join('')}</div>`;}
 function eventi(){
   const blk=[['eventi-18esimi','18esimi','Dj set, loft e prezzi chiari'],['eventi-lauree','Lauree','Dal brindisi alla cena'],['eventi-30-40','30 e 40 anni','Sushi, karaoke e feste a tema'],['eventi-50-60','50 e 60 anni','Serate eleganti e a tema']];
-  return{html:`<section class="ph ev-hero"><video class="bgv" muted loop playsinline autoplay data-lv poster="media/poster.jpg"><source src="media/hero.mp4" type="video/mp4"></video><div class="wrap"><span class="eyebrow on-dark">I nostri eventi</span><h1>Feste vere, <em class="hl">già organizzate da noi.</em></h1><p>Guarda cosa abbiamo fatto, per età e per tipo di festa. Poi tocca a te.</p></div></section>
+  return{html:`<section class="ph ev-hero"><video class="bgv" muted loop playsinline autoplay data-lv poster="media/poster.jpg"><source src="media/hero.mp4" type="video/mp4"></video><div class="wrap"><span class="eyebrow on-dark">${ebp('I nostri eventi')}</span><h1>Feste vere, <em class="hl">già organizzate da noi.</em></h1><p>Guarda cosa abbiamo fatto, per età e per tipo di festa. Poi tocca a te.</p></div></section>
   <section class="sec"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">Eventi per età e occasione</span><h2>Trova la festa che <em class="hl">somiglia alla tua.</em></h2></div>
    <div class="occ rv">${blk.map(([r,t,s],i)=>{const ids=TMAP[r.replace('eventi-','')];return `<a class="tile" href="#${r}"><img src="media/m${[7,3,2,6][i]}.jpg" alt="" loading="lazy"><span class="go">${IC.arr}</span><div><h3>${t}</h3><small>${s} · ${ids.length} video</small></div></a>`;}).join('')}</div></div></section>
   <section class="sec mist"><div class="wrap"><div class="sec-h row rv"><div style="display:flex;flex-direction:column;gap:12px"><span class="eyebrow">Per tipo di festa</span><h2>Cinque modi di <em class="hl">festeggiare.</em></h2></div></div>
@@ -669,7 +671,7 @@ const TEAM=[['Stefano Martinenghi','CEO & Co-founder','stefano','10 anni in orga
  ['Alberto Chiozzi','Advisor & Strategy','alberto','Profilo startup · finance e fundraising.','Supporta struttura, strategia e crescita.']];
 const person=([n,r,k,a,b],i)=>`<article class="pp rv"><div class="pp-i"><img src="media/team/${k}.jpg" alt="${n}, ${r}" loading="lazy"></div><div class="pp-b"><span class="eyebrow">${r}</span><h3>${n}</h3><p>${a}</p><p class="s">${b}</p></div></article>`;
 function chiSiamo(){
-  return{html:`<section class="ab-hero"><div class="wrap"><div class="ab-t"><span class="eyebrow on-dark">Chi siamo</span><h1>Esperienza diretta in <em class="hl">eventi, tecnologia e vendite.</em></h1><p class="lead">Keyday nasce a Milano per rendere semplice trovare e organizzare il posto giusto per una festa. Siamo tre persone che le feste le hanno organizzate davvero.</p>
+  return{html:`<section class="ab-hero"><div class="wrap"><div class="ab-t"><span class="eyebrow on-dark">${ebp('Chi siamo')}</span><h1>Esperienza diretta in <em class="hl">eventi, tecnologia e vendite.</em></h1><p class="lead">Keyday nasce a Milano per rendere semplice trovare e organizzare il posto giusto per una festa. Siamo tre persone che le feste le hanno organizzate davvero.</p>
    <div class="row" style="margin-top:22px"><a class="btn btn-red" href="#richiedi">Organizza la tua festa ${IC.arr}</a><a class="btn btn-ghost" href="#diventa-partner">Diventa partner</a></div></div>
    <div class="ab-ph">${TEAM.map((t,i)=>`<img src="media/team/${t[2]}.jpg" alt="${t[0]}" class="f${i}">`).join('')}</div></div></section>
   <section class="sec"><div class="wrap"><div class="stats rv"><div><b data-n="53">53</b><small>location selezionate in tutta Milano</small></div><div><b data-n="8">8</b><small>servizi extra, in un’unica richiesta</small></div><div><b>10+</b><small>anni di esperienza in eventi</small></div><div><b>0 €</b><small>il costo per chi festeggia</small></div></div></div></section>
@@ -685,7 +687,7 @@ function chiSiamo(){
 const MQ=()=>LOCS.map(l=>`<span>${esc(l.name)}</span>`).join('');
 function partner(){
   return{html:`<section class="pt-hero"><div class="pt-vids" aria-hidden="true">${['dj','torte','limousine','glitter'].map(n=>`<video class="lv" data-lv muted loop playsinline preload="metadata" poster="media/v/${n}.jpg"><source src="media/v/${n}.mp4" type="video/mp4"></video>`).join('')}</div>
-   <div class="wrap"><span class="eyebrow on-dark">Diventa partner</span><h1>Porta il tuo lavoro su <em class="hl">Keyday.</em></h1><p class="lead">Richieste di feste già qualificate, un event planner che segue tutto e nessun costo di ingresso. Scegli come vuoi collaborare.</p></div></section>
+   <div class="wrap"><span class="eyebrow on-dark">${ebp('Diventa partner')}</span><h1>Porta il tuo lavoro su <em class="hl">Keyday.</em></h1><p class="lead">Richieste di feste già qualificate, un event planner che segue tutto e nessun costo di ingresso. Scegli come vuoi collaborare.</p></div></section>
   <section class="sec"><div class="wrap"><div class="paths">
     <a class="path rv" href="#partner-location"><div class="pi-m"><span class="big">${bic('pin')}</span></div><span class="eyebrow">Per chi ha uno spazio</span><h2>Sono una location</h2><p>Lounge, sale, ristoranti, terrazze, discoteche: ricevi richieste per feste e serate private.</p><span class="btn btn-red">Inserisci la tua location ${IC.arr}</span><small>Ti bastano il link di Google Maps e 3 minuti.</small></a>
     <a class="path rv" href="#partner-fornitore"><div class="pi-m"><span class="big">${svg('spark',30)}</span></div><span class="eyebrow">Per chi offre un servizio</span><h2>Sono un fornitore</h2><p>Torte, musica, foto, allestimenti, catering, trasporti: proponi il tuo servizio a chi festeggia.</p><span class="btn btn-dark">Presenta il tuo servizio ${IC.arr}</span><small>Commissione di partenza del 20% sulle proposte.</small></a></div></div></section>
