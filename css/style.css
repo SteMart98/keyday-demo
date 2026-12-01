@@ -469,7 +469,7 @@ em.hl{font-style:italic;color:var(--red)}
 /* reveal */
 .pre{opacity:.3;transform:translateY(20px)}
 .reveal{transition:opacity .8s var(--ease),transform .8s var(--ease)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.pre{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .note{background:var(--mist);border-left:3px solid var(--red);padding:14px 18px;border-radius:0 12px 12px 0;font-size:14px;color:var(--muted)}
 .two-col{display:grid;gap:30px}
 @media(min-width:900px){.two-col{grid-template-columns:1fr 1fr;gap:60px;align-items:center}}

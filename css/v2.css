@@ -478,7 +478,7 @@ body.biz #dock.hide~.acc-chip{bottom:24px}
 @keyframes bzring{0%{transform:scale(.3);opacity:1}100%{transform:scale(3);opacity:0}}@keyframes bzrise{0%{transform:translateY(0);opacity:0}20%{opacity:.8}100%{transform:translateY(-90px);opacity:0}}
 @keyframes bzsweep{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(18deg)}}@keyframes bzgrow{0%{transform:scaleY(.15)}45%,80%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
 @keyframes bzfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-@media(prefers-reduced-motion:reduce){.scn *{animation:none!important}}
+
 /* passi, confronto, banner, pacchetti, servizi, location */
 .bzs{display:grid;gap:16px;grid-template-columns:1fr}@media(min-width:760px){.bzs{grid-template-columns:repeat(4,1fr)}}
 .bzs-i{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:#fff;display:grid;gap:8px;align-content:start}.bzs-i .n{width:38px;height:38px;border-radius:50%;background:var(--acc,var(--red));color:var(--on-acc,#fff);display:grid;place-items:center;font-weight:800}.bzs-i p{color:var(--muted);font-size:15px}
