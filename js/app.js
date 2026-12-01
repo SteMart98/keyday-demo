@@ -10,6 +10,11 @@ const WA='https://wa.me/390281260365';
 const UP='https://www.keyday.it/uploads/',WPU='https://www.keyday.it/wp-content/uploads/';
 const KDV=window.KD_BLOG||[],YT=window.KD_YT||[];
 const fmt=n=>Number(n).toLocaleString('it-IT');
+/* video: iOS/Safari vuole muted+playsinline come proprietà, e un gesto dell'utente se l'autoplay è bloccato (Risparmio Energia) */
+const kdPlay=v=>{try{v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.playsInline=true;}catch(e){}
+  const p=v.play();if(p&&p.catch)p.catch(()=>{v._blk=1;});return p;};
+const kdVis=v=>{const r=v.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.width>0&&getComputedStyle(v).display!=='none';};
+['touchend','pointerup','click','keydown'].forEach(ev=>addEventListener(ev,()=>{document.querySelectorAll('video[data-lv],.hero-vids video').forEach(v=>{if(v.paused&&!v.controls&&kdVis(v))kdPlay(v);});},{passive:true}));
 const shot=(l,cls='')=>l.img?`<img class="shot ${cls}" data-fb src="${UP}${l.img}" alt="${esc(l.name)}" loading="lazy" decoding="async">`:'';
 const home_url=l=>l.href.replace('https://www.keyday.it','keyday.it');
 const IC={
@@ -194,7 +199,7 @@ function home(){
   return{html,after(){
     const vids=$$('.hero-vids video'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
     vids.forEach(v=>{const off=+v.dataset.off;const set=()=>{try{if(off&&v.duration)v.currentTime=off%v.duration;}catch(e){}};v.addEventListener('loadedmetadata',set,{once:true});});
-    const sync=()=>vids.forEach(v=>{const vis=getComputedStyle(v).display!=='none';if(rm||!vis){v.pause();}else{const p=v.play();p&&p.catch(()=>{});}});
+    const sync=()=>vids.forEach(v=>{const vis=getComputedStyle(v).display!=='none';if(!vis){v.pause();}else{kdPlay(v);}});
     sync();let rt;S._vr=()=>{clearTimeout(rt);rt=setTimeout(sync,200);};addEventListener('resize',S._vr);
     $$('[data-car]').forEach(b=>b.onclick=()=>{const c=$('#car');c.scrollBy({left:+b.dataset.car*c.clientWidth*.6,behavior:'smooth'});});
     $$('[data-occ]').forEach(a=>a.addEventListener('click',()=>{WZ.preset=a.dataset.occ;}));
@@ -1251,7 +1256,7 @@ function route(){
 }
 function lazyMedia(){
   if(vio)vio.disconnect();const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!rm){const p=v.play();p&&p.catch(()=>{});}else v.pause();}),{threshold:.25});
+  vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.controls)kdPlay(v);}else v.pause();}),{threshold:.25});
   $$('video[data-lv]').forEach(v=>vio.observe(v));
   if(aio)aio.disconnect();
   aio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('offscr',!e.isIntersecting)),{rootMargin:'120px 0px'});
