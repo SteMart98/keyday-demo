@@ -673,3 +673,25 @@ a,button,summary,[role=button],[role=tab],select,label.chip{touch-action:manipul
 .qt-v{margin:0;justify-self:center;width:min(100%,340px)}
 .qt-v video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:24px;background:#111;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .qt-v figcaption{margin-top:10px;font-size:12.5px;color:rgba(255,255,255,.65);text-align:center}
+
+/* ===== v7 · unificazione B2C → formato B2B (stessa scala tipografica e stessa gerarchia) ===== */
+.eyebrow.on-dark,.hero .eyebrow.on-dark,.ph .eyebrow.on-dark,.svh-hero .eyebrow.on-dark,.ab-hero .eyebrow.on-dark,.pt-hero .eyebrow.on-dark,.sec.dark .eyebrow.on-dark,.bh .eyebrow.on-dark{color:var(--acc-l,#FF7A82);opacity:1}
+/* titoli di pagina: un'unica misura per tutte le hero interne */
+.ph h1,.svh-hero h1,.ab-hero h1,.pt-hero h1,.ev-hero h1{font-size:clamp(38px,7vw,72px);font-weight:700;letter-spacing:-.04em;line-height:1.04}
+.ph p,.pt-hero .lead,.svh-hero .lead,.ab-hero .lead{font-size:17px;max-width:52ch}
+/* home B2C: stessa hero della home B2B (titolo maiuscolo, riga lead + statistiche) */
+.bh.bh-c h1{font-size:clamp(40px,min(6.4vw,11vh),110px);line-height:.92;max-width:none}
+.bh.bh-c h1 b.r{font-weight:800;font-style:normal}
+@media(max-width:599px){.bh.bh-c h1 span{display:inline}.bh.bh-c h1 span+span::before{content:" "}}
+.bh.bh-c .bh-v video{object-position:center}
+/* card: stessa scala delle card B2B (titolo 18-20, testo 15, dettagli 13) */
+.sv-b h3{font-size:16.5px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.sv-b small{font-size:13px}
+.step h3{font-size:20px}
+.ben h3,.thm h3,.vals h3{font-size:18.7px}
+.ben p,.thm p,.vals p,.pp-b p{font-size:15px}
+.pp-b h3{font-size:20px}
+.note,p.note{font-size:14px}
+/* hero a tutto schermo: lascia spazio alla barra fissa in basso su telefono e mostra l'eyebrow anche su foto chiare */
+@media(max-width:899px){.bh-in{padding-bottom:calc(104px + var(--safe-b))}}
+.bh .eyebrow.on-dark{text-shadow:0 1px 14px rgba(0,0,0,.75)}
